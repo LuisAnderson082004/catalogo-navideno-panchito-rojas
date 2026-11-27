@@ -185,7 +185,7 @@ const PRODUCTS = [
     name: "Girasol Artesanal en Maceta",
     category: "regalos",
     categoryLabel: "Regalos Especiales",
-    price: 32.00,
+    price: 7.00,
     badge: "Regalo Eterno",
     featured: false,
     image: "Productos/web/Pro13.jpg",
