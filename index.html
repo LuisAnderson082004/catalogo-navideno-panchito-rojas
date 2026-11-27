@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#051711">
+  <meta name="description" content="Catálogo navideño Venta Navideña Panchito Rojas.">
+  <title>Venta Navideña Panchito Rojas</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23051711'/%3E%3Cpath d='M32 10 L47 32 H39 L50 47 H14 L25 32 H17 Z' fill='%2316a34a'/%3E%3Crect x='28' y='47' width='8' height='8' rx='2' fill='%2378350f'/%3E%3Ccircle cx='32' cy='10' r='4' fill='%23fbbf24'/%3E%3Ccircle cx='28' cy='28' r='2.5' fill='%23ef4444'/%3E%3Ccircle cx='37' cy='38' r='2.5' fill='%23fbbf24'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Barra superior sutil de progreso de lectura -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Nieve permanente y destellos dorados -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Guirnalda superior de luces navideñas -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+  </div>
+
+  <main class="catalog-book">
+    <!-- Portada Editorial (Estilo Página 1 de Catálogo PDF) -->
+    <section class="cover-page">
+      <div class="aurora aurora--emerald" aria-hidden="true"></div>
+      <div class="aurora aurora--gold" aria-hidden="true"></div>
+
+      <div class="cover-ornaments" aria-hidden="true">
+        <span class="floating-star star-1">✦</span>
+        <span class="floating-star star-2">✧</span>
+        <span class="floating-star star-3">✦</span>
+        <span class="floating-star star-4">✶</span>
+      </div>
+
+      <div class="container cover-inner">
+        <div class="cover-crest" aria-hidden="true">
+          <span class="crest-ring"></span>
+          <span class="crest-icon">🎄</span>
+        </div>
+
+        <p class="cover-eyebrow">Catálogo Navideño</p>
+
+        <h1 class="cover-title">
+          <span class="cover-title-line">Venta Navideña</span>
+          <span class="cover-title-gold">Panchito Rojas</span>
+        </h1>
+
+        <div class="gold-divider" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <p class="cover-subtitle">
+          Creaciones artesanales, árboles navideños, adornos festivos y regalos únicos pensados para iluminar esta Navidad.
+        </p>
+
+        <!-- Mosaico previo animado de piezas estrella -->
+        <div class="cover-preview-strip" id="coverPreviewStrip" aria-hidden="true"></div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Desliza hacia abajo</span>
+          <div class="scroll-arrow">⌄</div>
+        </div>
+      </div>
+
+      <!-- Separador orgánico hacia Capítulo 1 -->
+      <div class="wave-divider wave-to-emerald" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,36 C320,92 640,-10 960,42 C1180,78 1340,56 1440,30 L1440,90 L0,90 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Capítulos verticales por color (renderizados dinámicamente en orden editorial) -->
+    <div id="catalogChapters"></div>
+
+    <!-- Página Final: Catálogo Completo (Resumen Visual Estilo Índice PDF) -->
+    <section class="chapter-section chapter--finale" id="catalogoCompleto">
+      <div class="aurora aurora--gold-soft" aria-hidden="true"></div>
+
+      <div class="container">
+        <header class="chapter-header reveal-item">
+          <span class="chapter-num">✦</span>
+          <span class="chapter-kicker">Resumen de Temporada</span>
+          <h2 class="chapter-title">Catálogo Completo</h2>
+          <div class="chapter-line" aria-hidden="true"></div>
+          <p class="chapter-desc">Todas nuestras piezas disponibles en un solo vistazo con su precio en Soles.</p>
+        </header>
+
+        <div class="full-catalog-grid" id="fullCatalogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Firma sutil al final de la página -->
+  <footer class="signature-footer">
+    <span class="signature-mark">L vargas</span>
+  </footer>
+
+  <!-- Visor minimalista al tocar cualquier foto (sin botones, toca cualquier lado para cerrar) -->
+  <div class="photo-zoom-overlay" id="photoZoomOverlay" hidden>
+    <div class="photo-zoom-card">
+      <img id="zoomImg" src="" alt="">
+      <div class="photo-zoom-caption">
+        <strong class="zoom-name" id="zoomName"></strong>
+        <span class="zoom-price" id="zoomPrice"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
